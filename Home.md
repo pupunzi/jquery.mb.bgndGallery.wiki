@@ -1,0 +1,1 @@
+Welcome to the jquery.mb.bgndGallery wiki!
