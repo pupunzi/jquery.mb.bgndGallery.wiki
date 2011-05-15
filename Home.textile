@@ -77,10 +77,6 @@ h2. Parameters:
 <b>onNext</b> (function(opt)) - a callback shooten once NEXT event is invoked. "opt" are the options of the actual gallery; useful to change parameters on the fly
 <b>onPrev</b> (function(opt)) - a callback shooten once PREV event is invoked. "opt" are the options of the actual gallery; useful to change parameters on the fly
 
-h2. Metadata parameters:
-
-All the parameters above can be replaced on each element as metadata (see: http://plugins.jquery.com/project/metadata)
-
 h2. Methods:
 
 <b>$.mbBgndGallery.changeGallery(el,array)</b> - with this you can change the gallery's images on the fly.
