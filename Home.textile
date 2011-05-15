@@ -1,4 +1,4 @@
- h1. jquery.mb.bgndGallery
+h1. jquery.mb.miniAudioPlayer
 
 [[ http://dl.dropbox.com/u/1976976/gitHub//mb.bgndGallery.jpg ]]
 
