@@ -73,9 +73,9 @@ h2. Parameters:
 <b>onStart</b> (function()) - a callback shooten once the gallery start
 <b>onChange</b> (function(idx)) - a callback shooten once the image change "idx" is the index of the displayed image
 <b>onPause</b> (function()) - a callback shooten once the gallery pause
-<b>onPlay</b> (function(opt)) - a callback shooten once the gallery play. "opt" is the options of the actual gallery; useful to change parameters n the fly
-<b>onNext</b> (function(opt)) - a callback shooten once NEXT event is invoked. "opt" is the options of the actual gallery; useful to change parameters n the fly
-<b>onPrev</b> (function(opt)) - a callback shooten once PREV event is invoked. "opt" is the options of the actual gallery; useful to change parameters n the fly
+<b>onPlay</b> (function(opt)) - a callback shooten once the gallery play. "opt" is are the options of the actual gallery; useful to change parameters on the fly
+<b>onNext</b> (function(opt)) - a callback shooten once NEXT event is invoked. "opt" are the options of the actual gallery; useful to change parameters on the fly
+<b>onPrev</b> (function(opt)) - a callback shooten once PREV event is invoked. "opt" are the options of the actual gallery; useful to change parameters on the fly
 
 h2. Metadata parameters:
 
