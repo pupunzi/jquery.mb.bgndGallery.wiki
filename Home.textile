@@ -83,6 +83,11 @@ h2. Methods:
 Ex.:
 <pre><code>
 var gallery=$("#wrapper #contentText").get(0);
-var array=jQuery.loadFromSystem('media/drawings/sketches/');
+
+//if directory listing is allowed
+var array=jQuery.loadFromSystem('media/drawings/sketches/'); 
+//or
+var array=["myImageURL_1.jpg","myImageURL_2.jpg",...]
+
 $.mbBgndGallery.changeGallery(gallery,array);
 </code></pre>
