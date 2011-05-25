@@ -11,7 +11,7 @@ go to "blog page":http://pupunzi.open-lab.com/mb-jquery-components/mb-bgndGaller
 h2. JS call for the menu:
 <pre><code>
 $.mbBgndGallery.buildGallery({
-	containment:"body",
+	containment:"body", // or "#myGalleryElement"
 	timer:4000,
 	effTimer:2000,
 	controls:"#controls",
