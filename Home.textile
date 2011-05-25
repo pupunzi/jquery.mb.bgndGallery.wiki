@@ -67,7 +67,7 @@ h2. Parameters:
 <b>effTimer</b> (int) - the value in millisecond for the transaction duration
 <b>raster</b> (string or false) - The path to the raster image, if the gallery has a raster overlay smaller images are better displayed //"inc/raster.png"
 <b>autoStart</b> (boolean) - define if the gallery should start once initialized
-<b>grayScale</b> (boolean) - define if the gallery should be displayed black and white
+<b>grayScale</b> (boolean) - define if the gallery should be displayed black and white (works only for same domain images)
 <b>activateKeyboard</b> (boolean) - define if the gallery should be navigable via keyboard
 <b>preserveTop:</b> (boolean) - define if the images should preserve their top position or centered
 <b>onStart</b> (function()) - a callback shooten once the gallery start
