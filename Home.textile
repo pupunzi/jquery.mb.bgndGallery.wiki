@@ -91,3 +91,65 @@ var array=["myImageURL_1.jpg","myImageURL_2.jpg",...]
 
 $.mbBgndGallery.changeGallery(gallery,array);
 </code></pre>
+
+h2. How to shuffle images:
+
+1. define the shuffle function before the initialize method:
+<pre><code>
+$.shuffle = function(arr) {
+   for (
+      var j, x, i = arr.length; i;
+      j = parseInt(Math.random() * i),
+      x = arr[--i],arr[i] = arr[j],arr[j] = x
+   );
+   return arr;
+};
+</code></pre>
+
+2. define the image path list:
+<pre><code>
+var myImages=[img1.jpg, img2.jpg,...];
+</code></pre>
+
+3. shuffle it:
+<pre><code>
+var shuffledImages=$.shuffle(myImages);
+</code></pre>
+
+3. initialize the gallery with the shuffled array:
+<pre><code>
+$.mbBgndGallery.buildGallery({
+   containment:"body",
+   timer:4000,
+   effTimer:2000,
+   controls:"#controls",
+   grayScale:false,
+   images: shuffledImages
+});
+</code></pre>
+
+the complete code:
+
+<pre><code>
+$.shuffle = function(arr) {
+   for (
+      var j, x, i = arr.length; i;
+      j = parseInt(Math.random() * i),
+      x = arr[--i],arr[i] = arr[j],arr[j] = x
+   );
+   return arr;
+};
+
+var myImages=[img1.jpg, img2.jpg,...];
+var shuffledImages=$.shuffle(myImages);
+
+$.mbBgndGallery.buildGallery({
+   containment:"body",
+   timer:4000,
+   effTimer:2000,
+   controls:"#controls",
+   grayScale:false,
+   images: shuffledImages
+});
+</code></pre>
+
