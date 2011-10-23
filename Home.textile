@@ -116,7 +116,7 @@ var myImages=[img1.jpg, img2.jpg,...];
 var shuffledImages=$.shuffle(myImages);
 </code></pre>
 
-3. initialize the gallery with the shuffled array:
+4. initialize the gallery with the shuffled array:
 <pre><code>
 $.mbBgndGallery.buildGallery({
    containment:"body",
