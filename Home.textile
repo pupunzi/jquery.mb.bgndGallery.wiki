@@ -97,12 +97,16 @@ h2. How to shuffle images:
 1. define the shuffle function before the initialize method:
 <pre><code>
 $.shuffle = function(arr) {
-   for (
-      var j, x, i = arr.length; i;
-      j = parseInt(Math.random() * i),
-      x = arr[--i],arr[i] = arr[j],arr[j] = x
-   );
-   return arr;
+   var newArray = arr.slice();
+   var len = newArray.length;
+   var i = len;
+   while (i--) {
+      var p = parseInt(Math.random()*len);
+      var t = newArray[i];
+      newArray[i] = newArray[p];
+      newArray[p] = t;
+   }
+   return newArray;
 };
 </code></pre>
 
