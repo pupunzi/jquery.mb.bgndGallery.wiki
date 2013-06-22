@@ -90,34 +90,57 @@ var array=["myImageURL_1.jpg","myImageURL_2.jpg",...]
 $.mbBgndGallery.changeGallery(gallery,array);
 </code></pre>
 
-h2. Transition effects:
+h2. Transitions:
 
-The gallery is based on three steps: <b>ENTER</b>, <b>DISPLAY</b>, <b>EXIT</b>.
+The images transitions are based on three steps: <b>ENTER</b>, <b>DISPLAY</b>, <b>EXIT</b>.
 
 [[ http://dl.dropbox.com/u/1976976/gitHub//mb.bgndGallery_schema_1.jpg ]]
 
-The first and the last (enter and exit) steps define the position of the image before entering the screen and after exiting it; the "display" step is the position of the image on the screen.
+The first and the last (ENTER and EXIT) steps define the position of the image before entering the screen and after exiting it; the "display" step is the position of the image on the screen.
 While the DISPLAY step is calculated by the plug-in to fit the image on the screen, the ENTER and the EXIT steps can be configured and customized using a JSON Object annotation to define their CSS.
 The gallery comes also with a <b>preset of effects</b> you can apply to manage how transitions should behave:
 
+h3. Transitions presets:
+
 * <b>fade</b>: Images will cross fade in and out.
+<pre><code>{enter:{left:0,opacity:0},exit:{left:0,opacity:0}, enterTiming:"ease-in", exitTiming:"ease-in"}</code></pre>
 * <b>slideUp</b>: Images will slide up.
+<pre><code>{enter:{top:"100%",opacity:1},exit:{top:0,opacity:0}, enterTiming:"ease-in", exitTiming:"ease-in"}</code></pre>
 * <b>slideDown</b>: Images will slide down.
+<pre><code>{enter:{top:"-100%",opacity:1},exit:{top:0,opacity:0}, enterTiming:"ease-in", exitTiming:"ease-in"}</code></pre>
 * <b>slideRight</b>: Images will slide right.
+<pre><code>{enter:{left:"-100%",opacity:1},exit:{left:0,opacity:0}, enterTiming:"ease-in", exitTiming:"ease-in"}</code></pre>
 * <b>slideLeft</b>: Images will slide left.
+<pre><code>{enter:{left:"100%",opacity:1},exit:{left:0,opacity:0}, enterTiming:"ease-in", exitTiming:"ease-in"}</code></pre>
 * <b>zoom</b>: Images will cross zoom in and zoom out.
+<pre><code>{enter:{transform:"scale("+(1+ Math.random()*5)+")",opacity:0},exit:{transform:"scale("+(1 + Math.random()*5)+")",opacity:0}, enterTiming:"cubic-bezier(0.19, 1, 0.22, 1)", exitTiming:"cubic-bezier(0.19, 1, 0.22, 1)"}</code></pre>
 
 h3. Applying transitions:
 
-By default the gallery uses the "fade" effect. You can use the "effect" parameter to change the transition behavior:
+By default the gallery uses the "fade" effect. You can use the "effect" property to change the transition behavior.
 
 <b>Using one of the preset:</b>
+
 <pre><code>effect:"zoom"</code></pre>
 
 <b>Using a custom JSON Object to define the CSS properties for the ENTER and EXIT steps:</b>
+
+The JSON Object has 4 parameters:
+
+* enter: a CSS Object containing all the attributes for the ENTER step.
+* exit: a CSS Object containing all the attributes for the EXIT step.
+* enterTiming: a string defining the bezier curve of the entering ease timing.
+* exitTiming: a string defining the bezier curve of the exiting ease timing.
+
 <pre><code>effect:{enter:{transform:"scale("+(1+ Math.random()*2)+")",opacity:0},exit:{transform:"scale("+(Math.random()*2)+")",opacity:0}}</code></pre>
 
+h3. Transition timing:
 
+As the gallery is using the CSS3 transition capabilities you can define also the <b>ease</b> to be applied to the effects. You have two additional attributes for the JSON descriptor (<b>enterTiming</b>, <b>exitTiming</b>) used to define the enter and the exit timing. They accept a string with the cubic-bezier descriptor.
+For example: 
 
+<pre><code>enterTiming: "cubic-bezier(0.19, 1, 0.22, 1)"</code></pre>
 
- 
+"Lea Veru":http://lea.verou.me/ made a "lovely tool":http://cubic-bezier.com/ to visualize and retrieve the bezier curve definition you can use to set the correct value of these two attributes.
+Another bezier timing visualizer tool you can use: http://easings.net. 
+
