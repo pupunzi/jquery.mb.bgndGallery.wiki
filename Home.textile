@@ -142,4 +142,4 @@ For example:
 <pre><code>enterTiming: "cubic-bezier(0.19, 1, 0.22, 1)"</code></pre>
 
 "Lea Veru":http://lea.verou.me/ made a "lovely tool":http://cubic-bezier.com/ to visualize and retrieve the bezier curve definition you can use to set the correct value of these two attributes.
-Another bezier timing visualizer tool you can use: http://easings.net. 
+You can also take a look at this "easing visualizer":http://easings.net. 
