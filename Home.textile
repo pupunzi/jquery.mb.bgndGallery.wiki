@@ -127,10 +127,10 @@ By default the gallery uses the "fade" effect. You can use the "effect" property
 
 The JSON Object has 4 parameters:
 
-* enter: a CSS Object containing all the attributes for the ENTER step.
-* exit: a CSS Object containing all the attributes for the EXIT step.
-* enterTiming: a string defining the bezier curve of the entering ease timing.
-* exitTiming: a string defining the bezier curve of the exiting ease timing.
+* <b>enter</b>: a CSS Object containing all the attributes for the ENTER step.
+* <b>exit</b>: a CSS Object containing all the attributes for the EXIT step.
+* <b>enterTiming</b>: a string defining the bezier curve of the entering ease timing.
+* <b>exitTiming</b>: a string defining the bezier curve of the exiting ease timing.
 
 <pre><code>effect:{enter:{transform:"scale("+(1+ Math.random()*2)+")",opacity:0},exit:{transform:"scale("+(Math.random()*2)+")",opacity:0}}</code></pre>
 
@@ -143,4 +143,3 @@ For example:
 
 "Lea Veru":http://lea.verou.me/ made a "lovely tool":http://cubic-bezier.com/ to visualize and retrieve the bezier curve definition you can use to set the correct value of these two attributes.
 Another bezier timing visualizer tool you can use: http://easings.net. 
-
