@@ -8,30 +8,25 @@ You can either navigate the gallery with your keyboard or with a control panel d
 h2. go to "demo page":http://pupunzi.com/#mb.components/mb.bgndGallery/bgndGallery.html
 go to "blog page":http://pupunzi.open-lab.com/mb-jquery-components/mb-bgndGallery/
 
-h2. JS call for the menu:
+h2. JS call:
+
 <pre><code>
 $.mbBgndGallery.buildGallery({
 	containment:"body", // or "#myGalleryElement"
 	timer:4000,
 	effTimer:2000,
-	controls:"#controls",
+	controls:"#gallery_controls",
 	grayScale:false,
 	// If your server allow directory listing
-	folderPath:"elements/",
+	//folderPath:"elements/",
 	// else:
-	/*images:[
+	images:[
 	 "elements/1.jpg",
 	 "elements/2.jpg",
 	 "elements/3.jpg",
 	 "elements/4.jpg",
 	 "elements/5.jpg"
-	 ],*/
-	onStart:function(){$("#controls .play").hide();$("#controls .pause").show();},
-	onPause:function(){$("#controls .play").show();$("#controls .pause").hide();},
-	onPlay:function(opt){$("#controls .play").hide();$("#controls .pause").show();},
-	onChange:function(idx){}, //idx=the zero based index of the displayed photo
-	onNext:function(opt){},   //opt=the options relatives to this component instance
-	onPrev:function(opt){}   //opt=the options relatives to this component instance
+	 ],
 });
 </code></pre>
 
@@ -40,13 +35,13 @@ h2. HTML constructor for the BODY:
 If the "containment" of gallery is not the body than you need to define a DOM element where the gallery will be inserted.
 
 <pre><code>
-<div id="wrapper"></div>
+<div id="Gallery_wrapper"></div>
 </code></pre>
 
 h2. HTML constructor for the controls:
 
 <pre><code>
-<div id="controls">
+<div id="gallery_controls">
 	<div class="pause">pause</div>
 	<div class="play">play</div>
 	<div class="prev">prev</div>
@@ -60,16 +55,19 @@ h2. Parameters:
 <b>containment</b> (string) - The selector of the element where the gallery will be inserted
 <b>folderPath</b> (string) - The path of the folder where inages are placed (only if the server allow listing) 
 <b>images</b> (array) - an array containing the path of each images displayed
-<b>controls</b> (string) - The selector of the element where the controls will be inserted
-<b>effect</b> (JSON object) - To define how images will enter and exit from the gallery
-             //{enter:{left:0,opacity:0},exit:{left:0,opacity:0}, enterTiming:"ease-in", exitTiming:"ease-in"},
+<b>controls</b> (string) - The selector of the element where the controls are placed
+<b>effect</b> (string or JSON object) - You can use one of the preset effects to define how images will enter and exit from the gallery, or you can define the behavior your own using an Object containing the CSS property for the "enter" step and for the "exit" step (see below)
 <b>timer</b> (int) - the value in millisecond for the display duration
 <b>effTimer</b> (int) - the value in millisecond for the transaction duration
 <b>raster</b> (string or false) - The path to the raster image, if the gallery has a raster overlay smaller images are better displayed //"inc/raster.png"
 <b>autoStart</b> (boolean) - define if the gallery should start once initialized
 <b>grayScale</b> (boolean) - define if the gallery should be displayed black and white (_works only for same domain images_)
 <b>activateKeyboard</b> (boolean) - define if the gallery should be navigable via keyboard
+<b>shuffle</b> (boolean) - define if the gallery images should be shuffle before the gallery start
 <b>preserveTop:</b> (boolean) - define if the images should preserve their top position or centered
+
+h3. Callbacks:
+
 <b>onStart</b> (function()) - a callback shooten once the gallery start
 <b>onChange</b> (function(idx)) - a callback shooten once the image change "idx" is the index of the displayed image
 <b>onPause</b> (function()) - a callback shooten once the gallery pause
@@ -82,7 +80,7 @@ h2. Methods:
 <b>$.mbBgndGallery.changeGallery(el,array)</b> - with this you can change the gallery's images on the fly.
 Ex.:
 <pre><code>
-var gallery=$("#wrapper").get(0);
+var gallery=$("#gallery_wrapper").get(0);
 
 //if directory listing is allowed
 var array=jQuery.loadFromSystem('media/drawings/sketches/'); 
@@ -92,68 +90,34 @@ var array=["myImageURL_1.jpg","myImageURL_2.jpg",...]
 $.mbBgndGallery.changeGallery(gallery,array);
 </code></pre>
 
-h2. How to shuffle images:
+h2. Transition effects:
 
-1. define the shuffle function before the initialize method:
-<pre><code>
-$.shuffle = function(arr) {
-   var newArray = arr.slice();
-   var len = newArray.length;
-   var i = len;
-   while (i--) {
-      var p = parseInt(Math.random()*len);
-      var t = newArray[i];
-      newArray[i] = newArray[p];
-      newArray[p] = t;
-   }
-   return newArray;
-};
-</code></pre>
+The gallery is based on three steps: <b>ENTER</b>, <b>DISPLAY</b>, <b>EXIT</b>.
 
-2. define the image path list:
-<pre><code>
-var myImages=[img1.jpg, img2.jpg,...];
-</code></pre>
+[[ http://dl.dropbox.com/u/1976976/gitHub//mb.bgndGallery_schema_1.jpg ]]
 
-3. shuffle it:
-<pre><code>
-var shuffledImages=$.shuffle(myImages);
-</code></pre>
+The first and the last (enter and exit) steps define the position of the image before entering the screen and after exiting it; the "display" step is the position of the image on the screen.
+While the DISPLAY step is calculated by the plug-in to fit the image on the screen, the ENTER and the EXIT steps can be configured and customized using a JSON Object annotation to define their CSS.
+The gallery comes also with a <b>preset of effects</b> you can apply to manage how transitions should behave:
 
-4. initialize the gallery with the shuffled array:
-<pre><code>
-$.mbBgndGallery.buildGallery({
-   containment:"body",
-   timer:4000,
-   effTimer:2000,
-   controls:"#controls",
-   grayScale:false,
-   images: shuffledImages
-});
-</code></pre>
+* <b>fade</b>: Images will cross fade in and out.
+* <b>slideUp</b>: Images will slide up.
+* <b>slideDown</b>: Images will slide down.
+* <b>slideRight</b>: Images will slide right.
+* <b>slideLeft</b>: Images will slide left.
+* <b>zoom</b>: Images will cross zoom in and zoom out.
 
-the complete code:
+h3. Applying transitions:
 
-<pre><code>
-$.shuffle = function(arr) {
-   for (
-      var j, x, i = arr.length; i;
-      j = parseInt(Math.random() * i),
-      x = arr[--i],arr[i] = arr[j],arr[j] = x
-   );
-   return arr;
-};
+By default the gallery uses the "fade" effect. You can use the "effect" parameter to change the transition behavior:
 
-var myImages=[img1.jpg, img2.jpg,...];
-var shuffledImages=$.shuffle(myImages);
+<b>Using one of the preset:</b>
+<pre><code>effect:"zoom"</code></pre>
 
-$.mbBgndGallery.buildGallery({
-   containment:"body",
-   timer:4000,
-   effTimer:2000,
-   controls:"#controls",
-   grayScale:false,
-   images: shuffledImages
-});
-</code></pre>
+<b>Using a custom JSON Object to define the CSS properties for the ENTER and EXIT steps:</b>
+<pre><code>effect:{enter:{transform:"scale("+(1+ Math.random()*2)+")",opacity:0},exit:{transform:"scale("+(Math.random()*2)+")",opacity:0}}</code></pre>
 
+
+
+
+ 
