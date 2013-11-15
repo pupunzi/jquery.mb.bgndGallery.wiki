@@ -65,7 +65,7 @@ h2. Parameters:
 <b>activateKeyboard</b> (boolean) - define if the gallery should be navigable via keyboard
 <b>shuffle</b> (boolean) - define if the gallery images should be shuffle before the gallery start
 <b>preserveTop:</b> (boolean) - define if the images should preserve their top position or centered
-<b>thumbs:</b> (object) - {folderPath:"", placeholder:""} - Create a thumbnails bar to navigate the gallery.
+<b>thumbs:</b> (object) - <b>{folderPath:"", placeholder:""}</b> - Create a thumbnails bar to navigate the gallery.
 * folderPath -> the path to the thumbnails folder; 
 * placeholder -> the id of the DOM element where the thumbnails should be placed. 
 * !!important -> give the thumbnails the same name of the original images.
