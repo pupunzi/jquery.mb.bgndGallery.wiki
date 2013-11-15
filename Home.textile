@@ -81,7 +81,10 @@ h2. Methods:
 <b>$.mbBgndGallery.changeGallery(el,array)</b> - with this you can change the gallery's images on the fly.
 Ex.:
 <pre><code>
+//if the gallery containment is different from the body
 var gallery=$("#gallery_wrapper").get(0);
+//or if is set as background
+var gallery=$("body").get(0);
 
 //if directory listing is allowed
 var array=jQuery.loadFromSystem('media/drawings/sketches/'); 
