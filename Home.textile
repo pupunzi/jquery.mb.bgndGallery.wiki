@@ -85,12 +85,10 @@ Ex.:
 var gallery=$("#gallery_wrapper").get(0);
 //or if is set as background
 var gallery=$("body").get(0);
-
 //if directory listing is allowed
 var array=jQuery.loadFromSystem('media/drawings/sketches/'); 
 //or
 var array=["myImageURL_1.jpg","myImageURL_2.jpg",...]
-
 $.mbBgndGallery.changeGallery(gallery,array);
 </code></pre>
 
