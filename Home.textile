@@ -68,7 +68,7 @@ h2. Parameters:
 <b>thumbs:</b> (object) - <b>{folderPath:"", placeholder:""}</b> - Create a thumbnails bar to navigate the gallery.
 * folderPath -> the path to the thumbnails folder; 
 * placeholder -> the id of the DOM element where the thumbnails should be placed. 
-* !!important -> give the thumbnails the same name of the original images.
+* !!important -> give thumbnails the same name of the original images.
 
 h3. Callbacks:
 
