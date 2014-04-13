@@ -11,7 +11,7 @@ go to "blog page":http://pupunzi.open-lab.com/mb-jquery-components/mb-bgndGaller
 h2. JS call:
 
 <pre><code>
-$.mbBgndGallery.buildGallery({
+myGallery = new mbBgndGallery({
 	containment:"body", // or "#myGalleryElement"
 	timer:4000,
 	effTimer:2000,
@@ -81,18 +81,36 @@ h3. Callbacks:
 
 h2. Methods:
 
-<b>$.mbBgndGallery.changeGallery(el,array)</b> - with this you can change the gallery's images on the fly.
+<b>myGallery.changeGallery(el,array)</b> - with this you can change the gallery's images on the fly.
 Ex.:
 <pre><code>
-//if the gallery containment is different from the body
-var gallery=$("#gallery_wrapper").get(0);
-//or if is set as background
-var gallery=$("body").get(0);
+
 //if directory listing is allowed
 var array=jQuery.loadFromSystem('media/drawings/sketches/'); 
 //or
+var array=["myImageURL_1.jpg","myImageURL_2.jpg",...];
+
+myGallery.changeGallery(array);
+</code></pre>
+
+<b>myGallery.addImages(array, goto, shuffle)</b> - with this you can add images to the gallery on the fly.
+Ex.:
+<pre><code>
+
+//if directory listing is allowed
+var array=jQuery.loadFromSystem('media/drawings/sketches/');
+
+//or
 var array=["myImageURL_1.jpg","myImageURL_2.jpg",...]
-$.mbBgndGallery.changeGallery(gallery,array);
+myGallery.addImages(array, true, true);
+</code></pre>
+
+<b>myGallery.removeImages(array)</b> - with this you can remove images from the gallery on the fly.
+
+Ex.:
+<pre><code>
+var array=["myImageURL_1.jpg"]
+myGallery.removeImages(array);
 </code></pre>
 
 h2. Transitions:
