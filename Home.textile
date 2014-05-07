@@ -81,7 +81,7 @@ h3. Callbacks:
 
 h2. Methods:
 
-<b>myGallery.changeGallery(el,array)</b> - with this you can change the gallery's images on the fly.
+<b>myGallery.changeGallery(array)</b> - with this you can change the gallery's images on the fly.
 Ex.:
 <pre><code>
 
