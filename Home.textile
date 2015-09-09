@@ -113,6 +113,12 @@ var array=["myImageURL_1.jpg"]
 myGallery.removeImages(array);
 </code></pre>
 
+<b>myGallery.changeEffect(String)</b> - with this you can change the gallery's transition effect on the fly.
+Ex.:
+<pre><code>
+$.mbBgndGallery.changeEffect("slideLeft");
+</code></pre>
+
 h2. Transitions:
 
 The images transitions are based on three steps: <b>ENTER</b>, <b>DISPLAY</b>, <b>EXIT</b>.
