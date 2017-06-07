@@ -144,8 +144,6 @@ h3. Transitions presets:
 * <b>zoom</b>: Images will cross zoom in and zoom out.
 <pre><code>{enter:{transform:"scale("+(1+ Math.random()*5)+")",opacity:0},exit:{transform:"scale("+(1 + Math.random()*5)+")",opacity:0}, enterTiming:"cubic-bezier(0.19, 1, 0.22, 1)", exitTiming:"cubic-bezier(0.19, 1, 0.22, 1)"}</code></pre>
 
-Feel free to contribute with other defaults posting your solution on the dedicated "jQuery Q&A":http://jquery.pupunzi.com/question/562.
-
 h3. Applying transitions:
 
 By default the gallery uses the "fade" effect. You can use the "effect" property to change the transition behavior.
