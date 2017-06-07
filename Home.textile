@@ -1,6 +1,6 @@
 h1. jquery.mb.bgndGallery
 
-[[ https://pupunzi.com/gitHub/mb.bgndGallery-1.jpg ]]
+!https://pupunzi.com/gitHub/mb.bgndGallery-1.jpg!
 
 With this jQuery plugin you can make suggestive slide show of images as background of your page; the images will adapt their size to the window size fitting always at the best.
 You can either navigate the gallery with your keyboard or with a control panel displayed where you whant in the page.  
@@ -123,7 +123,7 @@ h2. Transitions:
 
 The images transitions are based on three steps: <b>ENTER</b>, <b>DISPLAY</b>, <b>EXIT</b>.
 
-[[ https://pupunzi.com/gitHub/mb.bgndGallery-2.jpg ]]
+!https://pupunzi.com/gitHub/mb.bgndGallery-2.jpg!
 
 The first and the last (ENTER and EXIT) steps define the position of the image before entering the screen and after exiting it; the "display" step is the position of the image on the screen.
 While the DISPLAY step is calculated by the plug-in to fit the image on the screen, the ENTER and the EXIT steps can be configured and customized using a JSON Object annotation to define their CSS.
