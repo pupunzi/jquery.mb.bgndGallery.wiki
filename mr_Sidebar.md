@@ -1,0 +1,1 @@
+https://github.com/pupunzi/jquery.mb.bgndGallery/wiki
